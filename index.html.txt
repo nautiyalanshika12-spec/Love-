@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+body{margin:0;font-family:'Georgia',serif;overflow:hidden;background:black}
+.page{height:100vh;width:100vw;display:flex;justify-content:center;align-items:center;flex-direction:column;background:linear-gradient(135deg,#ff758c,#ff7eb3)}
+h2{color:#fff;margin-bottom:20px}
+.display{font-size:24px;color:white;letter-spacing:6px;margin-bottom:20px}
+.keypad{display:grid;grid-template-columns:repeat(3,80px);gap:15px}
+.key{width:80px;height:80px;border-radius:50%;border:none;font-size:20px;background:white;color:#ff4d6d;cursor:pointer}
+.hidden{display:none}.letter-page{position:relative;height:100vh;width:100vw;display:flex;justify-content:center;align-items:center;overflow:hidden} .background{position:absolute;width:100%;height:100%;background-size:cover;background-position:center;transition:opacity 2s ease-in-out;z-index:-1}
+
+.letter{background:rgba(255,248,240,0.9);padding:30px;border-radius:12px;width:75%;max-width:650px;box-shadow:0 10px 30px rgba(0,0,0,0.4);font-size:18px;line-height:1.6} </style>
+
+</head>
+<body><!-- MUSIC --><audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio><div id="lockPage" class="page">
+<h2>Kindly enter the code ❤️</h2>
+<div class="display" id="display"></div>
+<div class="keypad">
+<button class="key" onclick="press(1)">1</button>
+<button class="key" onclick="press(2)">2</button>
+<button class="key" onclick="press(3)">3</button>
+<button class="key" onclick="press(4)">4</button>
+<button class="key" onclick="press(5)">5</button>
+<button class="key" onclick="press(6)">6</button>
+<button class="key" onclick="press(7)">7</button>
+<button class="key" onclick="press(8)">8</button>
+<button class="key" onclick="press(9)">9</button>
+<button class="key" onclick="clearCode()">C</button>
+<button class="key" onclick="press(0)">0</button>
+<button class="key" onclick="checkCode()">✔</button>
+</div>
+</div><div id="letterPage" class="letter-page hidden">
+<div class="background" id="bg"></div>
+<div class="letter">
+<p>
+My Love ❤️<br><br>
+(Your message will go here...)
+</p>
+</div>
+</div><script>
+let input="";
+
+function press(num){
+if(input.length<4){
+input+=num;
+document.getElementById("display").innerText="*".repeat(input.length);
+}}
+
+function clearCode(){
+input="";
+document.getElementById("display").innerText="";
+}
+
+function checkCode(){
+if(input==="1223"){
+document.getElementById("lockPage").classList.add("hidden");
+document.getElementById("letterPage").classList.remove("hidden");
+document.getElementById("music").play();
+}else{
+alert("Wrong Code 💔");
+clearCode();
+}}
+
+// ADD YOUR IMAGE FILE NAMES HERE
+const images=[
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg",
+"photo4.jpg",
+"photo5.jpg",
+"photo6.jpg",
+"photo7.jpg",
+"photo8.jpg"
+];
+
+let index=0;
+
+function changeBackground(){
+const bg=document.getElementById("bg");
+bg.style.opacity=0;
+setTimeout(()=>{
+bg.style.backgroundImage=`url(${images[index]})`;
+bg.style.opacity=1;
+index=(index+1)%images.length;
+},1000);
+}
+
+setInterval(changeBackground,4000);
+changeBackground();
+</script></body>
+</html>
